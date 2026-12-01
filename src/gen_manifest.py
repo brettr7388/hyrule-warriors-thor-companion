@@ -4,11 +4,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import layout as L
+from PIL import Image
 
 DS = Path(__file__).resolve().parents[1] / "HyruleWarriorsDS" / "dualscreen"
 BID = "815A2C19D1767896"
 TID = "0100AE00096EA000"
 
+IMG = DS / "img"
 DIGIT_SRCS = [f"file:img/d{i}.png" for i in range(10)]
 
 
@@ -128,23 +130,19 @@ def widgets():
     w.append(img("file:img/d0.png", [tx + 3 * (tw - 4) + 18, L.CLOCK_TIME_Y, tw, th],
                  bind="clock_m_d1", src_names=DIGIT_SRCS, need_bind="timer_ok", id="t_m1"))
 
-    ww, hh = 725, 86  # waiting.png native; preview scales, keep readable
-    scale = 900 / 725
-    ww, hh = int(725 * scale), int(86 * scale)
-    w.append(img("file:img/waiting.png", [(L.W - ww) // 2, 430, ww, hh],
-                 need_bind="!in_match", id="waiting"))
-
-    w.append({
-        "type": "button",
-        "rect": [L.GEAR_X, L.GEAR_Y, L.GEAR_S, L.GEAR_S],
-        "bg": "#00000000",
-        "color": "#00000000",
-        "border": 0,
-        "text": "",
-        "on_tap": "open_settings",
-        "id": "settings_hit",
-    })
-    w.append(img("file:img/gear.png", [L.GEAR_X, L.GEAR_Y, L.GEAR_S, L.GEAR_S], id="gear"))
+    # Status banners: exactly one shows when the battle HUD is not live.
+    for name, gate in (("waiting", "show_waiting"), ("update", "show_update"), ("offline", "!module_ready")):
+        src = Image.open(IMG / f"{name}.png")
+        scale = min(1.0, L.BANNER_W / src.size[0])
+        ww, hh = int(src.size[0] * scale), int(src.size[1] * scale)
+        w.append(img(f"file:img/{name}.png", [(L.W - ww) // 2, L.BANNER_Y, ww, hh],
+                     need_bind=gate, id=name))
+    # Small status line under the banner (never during a battle): which reads work, or why
+    # the native module did not start. Read-only diagnostics; nothing to tap.
+    diag = {"type": "label", "rect": [L.W // 2, L.DIAG_Y, 0, 0], "text_scale": L.DIAG_SCALE,
+            "color": "#E0402C12", "align": "center"}
+    w.append(dict(diag, bind_text="hw_diag", need_bind="show_diag", id="diag"))
+    w.append(dict(diag, bind_text="module_error_message", need_bind="!module_ready", id="diag_host"))
     return w
 
 
@@ -155,7 +153,10 @@ def derived():
         d.append({"name": f"heart_half_{i}", "expr": f"in_match && hp_halves == {2*i - 1}"})
     for i in range(1, 4):
         d.append({"name": f"special_ge_{i}", "expr": f"in_match && special_stocks >= {i}"})
-    d.append({"name": "chime_special_live", "expr": "@flag:chime_special != 0"})
+    # module_ready is published by Eden every tick; hw_status / in_match by the module.
+    d.append({"name": "show_waiting", "expr": "module_ready == 1 && hw_status != 2 && in_match == 0"})
+    d.append({"name": "show_update", "expr": "module_ready == 1 && hw_status == 2"})
+    d.append({"name": "show_diag", "expr": "module_ready == 1 && in_match == 0"})
     return d
 
 
@@ -171,17 +172,10 @@ def manifest():
         "canvas_w": L.W,
         "canvas_h": L.H,
         "background": "#FF1C120A",
-        "_about": "Second-screen companion for Hyrule Warriors: Definitive Edition 1.0.1 (BID 815A2C19D1767896) on Eden Duo / AYN Thor. Read-only. Shows a visual HP fraction (10 gold-rimmed hearts, half-heart steps), KOs, magic, three special stocks, rupees, and a match timer only after the clock unit is confirmed. Original art. No graphs.",
+        "_about": "Second-screen companion for Hyrule Warriors: Definitive Edition 1.0.1 (BID 815A2C19D1767896) on Eden Duo / AYN Thor. Read-only. Base game 1.0.0 (BID 0C869F41B8B9175E) loads only to say the update is needed. Shows a visual HP fraction (10 gold-rimmed hearts, half-heart steps), KOs, magic, three special stocks, rupees, and a match timer only after the clock unit is confirmed. Original art. No graphs, no settings.",
         "nav": {"toggle": "LS+RS"},
         "haptics": {"enabled": True, "respect_system": True, "tap": "click", "swipe": "light", "hold": "heavy", "refused": "off"},
-        "flags": {"chime_special": True},
-        "settings": [
-            {"flag": "chime_special", "label": "Special-full chime", "type": "toggle", "default": True}
-        ],
         "derived": derived(),
-        "actions": {
-            "open_settings": {"kind": "page", "page": "@settings", "transition": "fade", "duration_ms": 200}
-        },
         "pages": [
             {"id": "battle", "title": "Battle", "widgets": widgets()}
         ],
@@ -192,7 +186,7 @@ def points():
     hp_ptr = ["main+0xC337F0", "0x10", "0x0", "0x0"]
     mag_ptr = ["main+0xC34DD8", "0x8", "0x0"]
     return {
-        "_about": "Hyrule Warriors DE 1.0.1 (BID 815A2C19D1767896). Read-only pointer chains from public cheats. Atmosphere 580F1000 hops include a trailing 0x0 so Eden's walker actually dereferences the last hop (see Cuphead TABLES.md). The companion never writes these addresses.",
+        "_about": "Hyrule Warriors DE 1.0.1 (BID 815A2C19D1767896). Read-only pointer chains from public cheats. Atmosphere 580F1000 hops include a trailing 0x0 so Eden's walker actually dereferences the last hop (see Cuphead TABLES.md). Every chain that starts with 580F0000 (Read64 of main+X) carries at least one more token, because Eden only dereferences between tokens: a lone main+X token is read in place. v1.0.0 shipped KOs and rupees without that hop. The companion never writes these addresses.",
         "_memory_map": {
             "hp_a": {"source": "points", "addr": "[main+0xC337F0]+0x10+0x0 +0x44", "type": "f32",
                      "confidence": "verified-source: [inf link hp] writes 4800.0f at +0x44/+0x48/+0x4C; which float is current vs max needs a live read"},
@@ -202,10 +196,10 @@ def points():
                       "confidence": "verified-source: [03# Inf Magic and Special] writes 0x0101; packing (current/max bytes) needs a live check"},
             "special": {"source": "points", "addr": "[main+0xC34DD8]+0x8 +0x4C", "type": "u16",
                         "confidence": "verified-source: same cheat writes 0x0303; treated as current/max u8 pair for 3 stocks"},
-            "kos_a": {"source": "points", "addr": "[main+0xC44CF0]+0x50A2C", "type": "u32",
-                      "confidence": "verified-source: EdiZon [10,000 KOs]; 780F1000 treated as add-offset, confirm on device"},
-            "kos_b": {"source": "points", "addr": "[main+0xCA37F0]+0x331C0C", "type": "u32",
-                      "confidence": "verified-source: EdiZon second KO copy"},
+            "kos_a": {"source": "points", "addr": "[main+0xC44CF0]-0x50A2C", "type": "u32",
+                      "confidence": "verified-source: EdiZon [10,000 KOs]: 580F0000 then 780F1000, and Atmosphere code type 7 with C=1 is a subtraction"},
+            "kos_b": {"source": "points", "addr": "[main+0xCA37F0]-0x331C0C", "type": "u32",
+                      "confidence": "verified-source: EdiZon second KO copy (780E1000 = subtract)"},
             "kos_c": {"source": "points", "addr": "[main+0xC34DD8]+0xC4", "type": "u32",
                       "confidence": "verified-source: [06# ko 9999] on the session object; preferred in-match candidate"},
             "rupees": {"source": "points", "addr": "[main+0xC337F0]+0xADC74", "type": "u32",
@@ -219,10 +213,10 @@ def points():
             "hp_c": {"type": "f32", "ptr": hp_ptr, "offset": "0x4C", "_confidence": "known"},
             "magic": {"type": "u16", "ptr": mag_ptr, "offset": "0x5C", "_confidence": "known"},
             "special": {"type": "u16", "ptr": mag_ptr, "offset": "0x4C", "_confidence": "known"},
-            "kos_a": {"type": "u32", "ptr": ["main+0xC44CF0"], "offset": "0x50A2C", "_confidence": "known"},
-            "kos_b": {"type": "u32", "ptr": ["main+0xCA37F0"], "offset": "0x331C0C", "_confidence": "known"},
-            "kos_c": {"type": "u32", "ptr": ["main+0xC34DD8"], "offset": "0xC4", "_confidence": "known"},
-            "rupees": {"type": "u32", "ptr": ["main+0xC337F0"], "offset": "0xADC74", "_confidence": "known"},
+            "kos_a": {"type": "u32", "ptr": ["main+0xC44CF0", "0x0"], "offset": "-0x50A2C", "_confidence": "known"},
+            "kos_b": {"type": "u32", "ptr": ["main+0xCA37F0", "0x0"], "offset": "-0x331C0C", "_confidence": "known"},
+            "kos_c": {"type": "u32", "ptr": ["main+0xC34DD8", "0x0"], "offset": "0xC4", "_confidence": "known"},
+            "rupees": {"type": "u32", "ptr": ["main+0xC337F0", "0x0"], "offset": "0xADC74", "_confidence": "known"},
             "timer": {"type": "u32", "addr": "main+0xC33798", "_confidence": "likely"},
         },
     }

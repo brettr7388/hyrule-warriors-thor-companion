@@ -1,5 +1,5 @@
 {
- "_about": "Hyrule Warriors DE 1.0.1 (BID 815A2C19D1767896). Read-only pointer chains from public cheats. Atmosphere 580F1000 hops include a trailing 0x0 so Eden's walker actually dereferences the last hop (see Cuphead TABLES.md). The companion never writes these addresses.",
+ "_about": "Hyrule Warriors DE 1.0.1 (BID 815A2C19D1767896). Read-only pointer chains from public cheats. Atmosphere 580F1000 hops include a trailing 0x0 so Eden's walker actually dereferences the last hop (see Cuphead TABLES.md). Every chain that starts with 580F0000 (Read64 of main+X) carries at least one more token, because Eden only dereferences between tokens: a lone main+X token is read in place. v1.0.0 shipped KOs and rupees without that hop. The companion never writes these addresses.",
  "_memory_map": {
   "hp_a": {
    "source": "points",
@@ -33,15 +33,15 @@
   },
   "kos_a": {
    "source": "points",
-   "addr": "[main+0xC44CF0]+0x50A2C",
+   "addr": "[main+0xC44CF0]-0x50A2C",
    "type": "u32",
-   "confidence": "verified-source: EdiZon [10,000 KOs]; 780F1000 treated as add-offset, confirm on device"
+   "confidence": "verified-source: EdiZon [10,000 KOs]: 580F0000 then 780F1000, and Atmosphere code type 7 with C=1 is a subtraction"
   },
   "kos_b": {
    "source": "points",
-   "addr": "[main+0xCA37F0]+0x331C0C",
+   "addr": "[main+0xCA37F0]-0x331C0C",
    "type": "u32",
-   "confidence": "verified-source: EdiZon second KO copy"
+   "confidence": "verified-source: EdiZon second KO copy (780E1000 = subtract)"
   },
   "kos_c": {
    "source": "points",
@@ -119,23 +119,26 @@
   "kos_a": {
    "type": "u32",
    "ptr": [
-    "main+0xC44CF0"
+    "main+0xC44CF0",
+    "0x0"
    ],
-   "offset": "0x50A2C",
+   "offset": "-0x50A2C",
    "_confidence": "known"
   },
   "kos_b": {
    "type": "u32",
    "ptr": [
-    "main+0xCA37F0"
+    "main+0xCA37F0",
+    "0x0"
    ],
-   "offset": "0x331C0C",
+   "offset": "-0x331C0C",
    "_confidence": "known"
   },
   "kos_c": {
    "type": "u32",
    "ptr": [
-    "main+0xC34DD8"
+    "main+0xC34DD8",
+    "0x0"
    ],
    "offset": "0xC4",
    "_confidence": "known"
@@ -143,7 +146,8 @@
   "rupees": {
    "type": "u32",
    "ptr": [
-    "main+0xC337F0"
+    "main+0xC337F0",
+    "0x0"
    ],
    "offset": "0xADC74",
    "_confidence": "known"

@@ -84,7 +84,7 @@ typedef struct MatchState {
 void match_init(MatchState *s);
 
 /* ok flags are 0 or 1. Values are ignored when the matching flag is 0.
- * chime_on is 0 or 1 (settings toggle; default on).
+ * chime_on is 0 or 1; the shipped module always passes 1 (no settings page).
  * digit_w / digit_gap are canvas px for the KO number; rupee_w / rupee_gap
  * for the rupee count. ko_center_x and rupee_left_x are canvas positions. */
 void match_sample(MatchState *s,

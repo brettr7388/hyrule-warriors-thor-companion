@@ -1,7 +1,7 @@
-# Hyrule Warriors Companion — memory map and sources (v1.0.0)
+# Hyrule Warriors Companion — memory map and sources (v1.0.1)
 
 Target build: **1.0.1**, Nintendo title version **v1**, build ID **`815A2C19D1767896`**.
-Title ID `0100AE00096EA000`. Do not use these chains on **1.0.0** (BID `0C869F41B8B9175E`); that build has different pointers.
+Title ID `0100AE00096EA000`. Do not use these chains on **1.0.0** (BID `0C869F41B8B9175E`); that build has different pointers. The module loads on 1.0.0 only to publish `hw_status = 2` (update needed). There is no data file for that build.
 
 Status key: **verified-source** = a public Switch cheat publishes this pointer chain for this exact BID.
 **Likely** = a field taken from a write in that cheat, not from a confirmed live unit or role.
@@ -14,11 +14,11 @@ Official Atmosphere encoding:
 - `580F0000 BASE` → `F = Read64(main + BASE)` (add, then dereference)
 - `580F1000 OFF` → `F = Read64(F + OFF)` (add, then dereference)
 - `780F0000 OFF` → `F = F + OFF` (no dereference)
-- `780F1000 OFF` is treated here as an add-offset unless a live read shows an extra dereference.
+- `780F1000 OFF` → `F = F - OFF`. Code type 7 is `7T0RC000`, and `C = 1` is subtraction (0 add, 1 subtract, 2 multiply, 3 shift left, 4 shift right).
 
-Eden’s walker (`ResolvePoint`) is the other way around: the first `ptr` token is the unread base, and each later hop does `address = Read64(address); address += hop.offset`. A chain with N `580F1000` hops therefore needs a trailing `"0x0"` hop so the last offset is actually dereferenced. One-hop chains (`580F0000` then `780F0000`) do not.
+Eden’s walker (`ResolvePoint`) is the other way around: the first `ptr` token is the unread base, and each later hop does `address = Read64(address); address += hop.offset`. So the number of dereferences is the number of `ptr` tokens minus one. A chain with N `580F1000` hops needs a trailing `"0x0"` hop so that the last offset is dereferenced. A one-hop chain (`580F0000`, then `780F`) still needs a second token, `["main+X","0x0"]`, plus the field offset. A lone `"main+X"` is read in place with no dereference. v1.0.0 made that mistake for KOs and rupees. DMC3's red orbs use the two-token form.
 
-This encoding matches the working Cuphead companion. It still needs a live Thor check on this title.
+This matches Eden's `ResolvePoint` source and the working Cuphead and DMC3 packages. It still needs a live Thor check on this title.
 
 ## Live points (declarative)
 
@@ -47,17 +47,17 @@ Three published copies. The module prefers session copy C when it is not falling
 
 | Point | Type | Eden `ptr` (1.0.1) | Source |
 |---|---|---|---|
-| `kos_a` | u32 | `["main+0xC44CF0"]` + `0x50A2C` | verified-source (EdiZon 10,000 KOs; `780F1000` treated as add-offset) |
-| `kos_b` | u32 | `["main+0xCA37F0"]` + `0x331C0C` | verified-source (second EdiZon copy) |
-| `kos_c` | u32 | `["main+0xC34DD8"]` + `0xC4` | verified-source (session “ko 9999”; preferred in-match candidate) |
+| `kos_a` | u32 | `["main+0xC44CF0","0x0"]` + `-0x50A2C` | verified-source (EdiZon 10,000 KOs; `780F1000` = subtract) |
+| `kos_b` | u32 | `["main+0xCA37F0","0x0"]` + `-0x331C0C` | verified-source (second EdiZon copy; `780E1000` = subtract) |
+| `kos_c` | u32 | `["main+0xC34DD8","0x0"]` + `0xC4` | verified-source (session “ko 9999”; preferred in-match candidate) |
 
 ### Rupees
 
 | Point | Type | Eden `ptr` (1.0.1) | Source |
 |---|---|---|---|
-| `rupees` | u32 | `["main+0xC337F0"]` + `0xADC74` | verified-source (EdiZon Infinite Rupees, running wallet) |
+| `rupees` | u32 | `["main+0xC337F0","0x0"]` + `0xADC74` | verified-source (EdiZon Infinite Rupees, running wallet) |
 
-No trailing `0x0` — this is a one-hop add-offset chain.
+One dereference (`580F0000`), then add (`780F0000`). In Eden that is the two-token form above.
 
 ### Match timer (hidden until confirmed)
 
@@ -71,7 +71,16 @@ The module watches ~2 seconds of samples. A steady delta of 1–6 is treated as 
 
 The module holds the last good sample. `in_match` is set when HP, magic, special or KOs resolve; after 90 missed ticks (~1.5 s at 60 Hz) it drops to the waiting state and hides the timer.
 
-A new match is detected — and the session is reset — when KOs drop to 0 from 5 or more, when KOs drop by more than half from 10 or more, or when a confirmed timer raw value drops by more than 30 from a previous value above 40. The special-full chime edge is cleared on reset and while the setting is muted.
+A new match is detected — and the session is reset — when KOs drop to 0 from 5 or more, when KOs drop by more than half from 10 or more, or when a confirmed timer raw value drops by more than 30 from a previous value above 40. The special-full pulse edge is cleared on reset. The pulse is always on; there is no settings page.
+
+## Status keys (diagnostics)
+
+| Key | Who publishes | Meaning |
+|---|---|---|
+| `module_ready` | Eden | 1 when the native module is running |
+| `module_error_message` | Eden | Eden's reason when it refused the module (shown under **COMPANION OFFLINE**) |
+| `hw_status` | module | 1 = 1.0.1 mapped, 2 = base game 1.0.0 (update needed), 3 = 1.0.1 but Eden loaded no data file |
+| `hw_diag` | module | one line, shown only outside a battle: game version, then `ok` / `no` / `bad` for HP, magic, special, KOs, rupees and clock |
 
 ## Not shown
 

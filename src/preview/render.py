@@ -38,6 +38,24 @@ def heart_row(canvas, halves):
             sprite = empty
         paste(canvas, sprite, x, L.HEART_Y, L.HEART_SIZE, L.HEART_SIZE)
 
+FONT = Path(__file__).resolve().parents[2] / "fonts" / "cinzel-700.ttf"
+
+def diag_label(canvas, text):
+    """Approximates Eden's label: cap height = text_scale * 5 px, centred, ink colour."""
+    from PIL import ImageFont
+    cap = L.DIAG_SCALE * 5
+    size = 8
+    while True:
+        f = ImageFont.truetype(str(FONT), size)
+        b = f.getbbox("H")
+        if b[3] - b[1] >= cap:
+            break
+        size += 1
+    d = ImageDraw.Draw(canvas)
+    w = d.textlength(text, font=f)
+    top = f.getbbox("H")[1]
+    d.text((L.W / 2 - w / 2, L.DIAG_Y - top), text, font=f, fill=(0x40, 0x2C, 0x12, 0xE0))
+
 def compose(state: dict) -> Image.Image:
     bg = load("bg_parchment.png")
     canvas = bg.convert("RGBA")
@@ -132,13 +150,14 @@ def compose(state: dict) -> Image.Image:
                     paste(canvas, load(f"d{item}.png"), x, L.CLOCK_TIME_Y, tw, th)
                     x += tw - 4
     else:
-        wim = load("waiting.png")
-        scale = min(0.95, 900 / wim.size[0])
+        banner = state.get("banner", "waiting")
+        wim = load(f"{banner}.png")
+        scale = min(1.0, L.BANNER_W / wim.size[0])
         ww, hh = int(wim.size[0] * scale), int(wim.size[1] * scale)
-        paste(canvas, wim, (L.W - ww) // 2, 430, ww, hh)
+        paste(canvas, wim, (L.W - ww) // 2, L.BANNER_Y, ww, hh)
+        if state.get("diag"):
+            diag_label(canvas, state["diag"])
 
-    # settings gear always
-    paste(canvas, load("gear.png"), L.GEAR_X, L.GEAR_Y, L.GEAR_S, L.GEAR_S)
     return canvas.convert("RGB")
 
 # Bind to the C match module for honest layouts
@@ -177,6 +196,7 @@ def run_match(**kwargs):
             ("rupee_comma", ctypes.c_int), ("rupee_comma_x", ctypes.c_int),
             ("clock_h_d0", ctypes.c_int), ("clock_h_d1", ctypes.c_int),
             ("clock_m_d0", ctypes.c_int), ("clock_m_d1", ctypes.c_int),
+            ("sword_l_x", ctypes.c_int), ("sword_r_x", ctypes.c_int),
         ]
 
     lib.match_init.argtypes = [ctypes.POINTER(MS)]
@@ -258,10 +278,20 @@ def main():
             feed(0,0,0,0,0,0, 0,0,0,0, 0,0,0,0,0,0, 0,0, 0,0, 1)
     st = run_match(warmup=waiting, args=None)
     print("04_waiting.png", st["in_match"])
-    im = compose(st)
-    path = BUILD / "04_waiting.png"
-    im.save(path, "PNG", optimize=True)
-    print("  wrote", path, im.size)
+    # Status line text is the module's own output for a 1.0.1 game sitting in menus
+    # (module_test prints the same string).
+    st["diag"] = "GAME 1.0.1  HP no  MAG no  SP no  KO no  RUP no  CLK no"
+    for name, extra in (
+        ("04_waiting.png", {}),
+        ("05_update_needed.png", {"banner": "update",
+            "diag": "GAME 1.0.0 (0C869F41B8B9175E)  NEEDS UPDATE 1.0.1"}),
+        ("06_offline.png", {"banner": "offline",
+            "diag": "dual-screen module does not support this game build"}),
+    ):
+        im = compose(dict(st, **extra))
+        path = BUILD / name
+        im.save(path, "PNG", optimize=True)
+        print("  wrote", path, im.size)
 
 if __name__ == "__main__":
     main()

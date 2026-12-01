@@ -24,4 +24,7 @@ CLOCK_FACE = 88
 CLOCK_X, CLOCK_Y = 860, 948
 CLOCK_TIME_X = 962
 CLOCK_TIME_Y = 962
-GEAR_X, GEAR_Y, GEAR_S = 1148, 36, 48
+BANNER_Y = 430
+BANNER_W = 900
+DIAG_Y = 590
+DIAG_SCALE = 4  # Eden draws cap height = text_scale * 5 px

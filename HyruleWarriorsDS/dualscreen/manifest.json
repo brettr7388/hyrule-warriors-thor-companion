@@ -9,7 +9,7 @@
  "canvas_w": 1240,
  "canvas_h": 1080,
  "background": "#FF1C120A",
- "_about": "Second-screen companion for Hyrule Warriors: Definitive Edition 1.0.1 (BID 815A2C19D1767896) on Eden Duo / AYN Thor. Read-only. Shows a visual HP fraction (10 gold-rimmed hearts, half-heart steps), KOs, magic, three special stocks, rupees, and a match timer only after the clock unit is confirmed. Original art. No graphs.",
+ "_about": "Second-screen companion for Hyrule Warriors: Definitive Edition 1.0.1 (BID 815A2C19D1767896) on Eden Duo / AYN Thor. Read-only. Base game 1.0.0 (BID 0C869F41B8B9175E) loads only to say the update is needed. Shows a visual HP fraction (10 gold-rimmed hearts, half-heart steps), KOs, magic, three special stocks, rupees, and a match timer only after the clock unit is confirmed. Original art. No graphs, no settings.",
  "nav": {
   "toggle": "LS+RS"
  },
@@ -21,17 +21,6 @@
   "hold": "heavy",
   "refused": "off"
  },
- "flags": {
-  "chime_special": true
- },
- "settings": [
-  {
-   "flag": "chime_special",
-   "label": "Special-full chime",
-   "type": "toggle",
-   "default": true
-  }
- ],
  "derived": [
   {
    "name": "heart_full_1",
@@ -126,18 +115,18 @@
    "expr": "in_match && special_stocks >= 3"
   },
   {
-   "name": "chime_special_live",
-   "expr": "@flag:chime_special != 0"
+   "name": "show_waiting",
+   "expr": "module_ready == 1 && hw_status != 2 && in_match == 0"
+  },
+  {
+   "name": "show_update",
+   "expr": "module_ready == 1 && hw_status == 2"
+  },
+  {
+   "name": "show_diag",
+   "expr": "module_ready == 1 && in_match == 0"
   }
  ],
- "actions": {
-  "open_settings": {
-   "kind": "page",
-   "page": "@settings",
-   "transition": "fade",
-   "duration_ms": 200
-  }
- },
  "pages": [
   {
    "id": "battle",
@@ -1210,40 +1199,68 @@
     {
      "type": "image",
      "rect": [
-      170,
+      257,
       430,
-      900,
-      106
+      725,
+      86
      ],
      "src": "file:img/waiting.png",
-     "need_bind": "!in_match",
+     "need_bind": "show_waiting",
      "id": "waiting"
-    },
-    {
-     "type": "button",
-     "rect": [
-      1148,
-      36,
-      48,
-      48
-     ],
-     "bg": "#00000000",
-     "color": "#00000000",
-     "border": 0,
-     "text": "",
-     "on_tap": "open_settings",
-     "id": "settings_hit"
     },
     {
      "type": "image",
      "rect": [
-      1148,
-      36,
-      48,
-      48
+      222,
+      430,
+      796,
+      86
      ],
-     "src": "file:img/gear.png",
-     "id": "gear"
+     "src": "file:img/update.png",
+     "need_bind": "show_update",
+     "id": "update"
+    },
+    {
+     "type": "image",
+     "rect": [
+      223,
+      430,
+      793,
+      85
+     ],
+     "src": "file:img/offline.png",
+     "need_bind": "!module_ready",
+     "id": "offline"
+    },
+    {
+     "type": "label",
+     "rect": [
+      620,
+      590,
+      0,
+      0
+     ],
+     "text_scale": 4,
+     "color": "#E0402C12",
+     "align": "center",
+     "bind_text": "hw_diag",
+     "need_bind": "show_diag",
+     "id": "diag"
+    },
+    {
+     "type": "label",
+     "rect": [
+      620,
+      590,
+      0,
+      0
+     ],
+     "text_scale": 4,
+     "color": "#E0402C12",
+     "align": "center",
+     "bind_text": "module_error_message",
+     "need_bind": "!module_ready",
+     "id": "diag_host"
     }
    ]
   }

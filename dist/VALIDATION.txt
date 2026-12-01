@@ -1,10 +1,6 @@
-manifest OK: pages=2 actions=3 derived=24 usable=1
-  page 'battle' widgets=70 scrolls=0
-  page '@settings' widgets=6 scrolls=0
-  action @settings:back kind=3
-  action @settings:chime_special kind=6
-  action open_settings kind=3
-data dualscreen/815A2C19D1767896.json OK: points added=10 derived=24
+manifest OK: pages=1 actions=0 derived=26 usable=1
+  page 'battle' widgets=72 scrolls=0
+data dist zip, extracted: dualscreen/815A2C19D1767896.json OK: points added=10 derived=26
   point timer
   point special
   point rupees
@@ -15,9 +11,11 @@ data dualscreen/815A2C19D1767896.json OK: points added=10 derived=24
   point hp_c
   point hp_b
   point hp_a
-loader preflight: platforms ['android-arm64-v8a', 'linux-x86_64'] build_ids ['815A2C19D1767896']
+loader preflight: platforms ['android-arm64-v8a', 'linux-x86_64'] build_ids ['815A2C19D1767896', '0C869F41B8B9175E']
 validator (Eden parser round-trip + schema keys + loader preflight): PASS
 
-Unit tests (synthetic reads, scaling, hold, reset, timer hide, chime): match_test all passed.
-Compared with the working Cuphead companion: same package format (1), min_runtime 18, requires_module, 1240x1080 canvas, trailing 0x0 hops on multi-deref chains, and the same builder/validator.
-Modules export only eden_dsmod_get_module and do not call write_memory.
+Unit tests: match_test: all passed; module_test: all passed
+module_test drives the real module source against a fake Eden host: both known builds accepted, unknown rejected; base game -> hw_status 2 and never in match; 1.0.1 with no reads -> WAITING with a status line; 1.0.1 with reads -> in match, hearts/KOs/special correct; special-full pulse fires with no settings flag.
+The freestanding linux-x86_64 module from the zip was also dlopen'ed and run through the same calls (arm64 build is the same source and flags; no arm64 emulator on the build box).
+Modules: 1 exported symbol (eden_dsmod_get_module), no undefined symbols, never call write_memory.
+Package: version 1.0.1, build_ids 815A2C19D1767896 + 0C869F41B8B9175E, module sha256 checked against the zip.

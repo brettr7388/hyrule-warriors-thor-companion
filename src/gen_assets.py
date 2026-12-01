@@ -237,6 +237,8 @@ def gold_digit_sheet() -> None:
 
     save(gold_glyph("KOs", 120, CINZEL7), "word_kos.png")
     save(gold_glyph("Waiting for game", 72, CINZEL7), "waiting.png")
+    save(gold_glyph("Update game to 1.0.1", 72, CINZEL7), "update.png")
+    save(gold_glyph("Companion offline", 72, CINZEL7), "offline.png")
 
 
 # ---------------------------------------------------------------------------
@@ -551,34 +553,6 @@ def clock_hand(kind: str, size: int = 256) -> Image.Image:
 
 
 # ---------------------------------------------------------------------------
-# Settings gear
-# ---------------------------------------------------------------------------
-def gear_icon(size: int = 128) -> Image.Image:
-    s = size
-    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    cx, cy, r = s // 2, s // 2, s // 2 - 8
-    # teeth
-    teeth = 8
-    for i in range(teeth):
-        ang = math.radians(i * (360 / teeth) - 90)
-        tx, ty = cx + math.cos(ang) * (r - 4), cy + math.sin(ang) * (r - 4)
-        tr = r * 0.28
-        d.ellipse([tx - tr, ty - tr, tx + tr, ty + tr], fill=GOLD_MID + (255,))
-    d.ellipse([cx - r + 8, cy - r + 8, cx + r - 8, cy + r - 8], fill=GOLD_MID + (255,))
-    d.ellipse([cx - r + 8, cy - r + 8, cx + r - 8, cy + r - 8], outline=GOLD_DARK + (255,), width=3)
-    d.ellipse([cx - r * 0.38, cy - r * 0.38, cx + r * 0.38, cy + r * 0.38], fill=(40, 24, 8, 0))
-    # punch hole
-    hole = Image.new("L", (s, s), 255)
-    ImageDraw.Draw(hole).ellipse([cx - r * 0.38, cy - r * 0.38, cx + r * 0.38, cy + r * 0.38], fill=0)
-    rch, gch, bch, a = im.split()
-    im = Image.merge("RGBA", (rch, gch, bch, ImageChops.multiply(a, hole)))
-    # add gold ring in the hole rim
-    d = ImageDraw.Draw(im)
-    d.ellipse([cx - r * 0.38, cy - r * 0.38, cx + r * 0.38, cy + r * 0.38], outline=GOLD_DARK + (255,), width=3)
-    return im
-
-
 def main():
     print("parchment...")
     save(torn_parchment(L.W, L.H), "bg_parchment.png")
@@ -604,8 +578,6 @@ def main():
     save(clock_face(), "clock_face.png")
     save(clock_hand("hour"), "clock_hour.png")
     save(clock_hand("minute"), "clock_min.png")
-    print("gear...")
-    save(gear_icon(), "gear.png")
     print("done")
 
 
