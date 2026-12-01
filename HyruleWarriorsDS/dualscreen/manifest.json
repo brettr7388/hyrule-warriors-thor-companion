@@ -1,0 +1,1251 @@
+{
+ "format": 1,
+ "name": "Hyrule Warriors Companion",
+ "title_id": "0100AE00096EA000",
+ "min_runtime": 18,
+ "requires_module": true,
+ "font": "file:img/cinzel.mfnt",
+ "font_atlas": "file:img/cinzel_atlas.png",
+ "canvas_w": 1240,
+ "canvas_h": 1080,
+ "background": "#FF1C120A",
+ "_about": "Second-screen companion for Hyrule Warriors: Definitive Edition 1.0.1 (BID 815A2C19D1767896) on Eden Duo / AYN Thor. Read-only. Shows a visual HP fraction (10 gold-rimmed hearts, half-heart steps), KOs, magic, three special stocks, rupees, and a match timer only after the clock unit is confirmed. Original art. No graphs.",
+ "nav": {
+  "toggle": "LS+RS"
+ },
+ "haptics": {
+  "enabled": true,
+  "respect_system": true,
+  "tap": "click",
+  "swipe": "light",
+  "hold": "heavy",
+  "refused": "off"
+ },
+ "flags": {
+  "chime_special": true
+ },
+ "settings": [
+  {
+   "flag": "chime_special",
+   "label": "Special-full chime",
+   "type": "toggle",
+   "default": true
+  }
+ ],
+ "derived": [
+  {
+   "name": "heart_full_1",
+   "expr": "in_match && hp_halves >= 2"
+  },
+  {
+   "name": "heart_half_1",
+   "expr": "in_match && hp_halves == 1"
+  },
+  {
+   "name": "heart_full_2",
+   "expr": "in_match && hp_halves >= 4"
+  },
+  {
+   "name": "heart_half_2",
+   "expr": "in_match && hp_halves == 3"
+  },
+  {
+   "name": "heart_full_3",
+   "expr": "in_match && hp_halves >= 6"
+  },
+  {
+   "name": "heart_half_3",
+   "expr": "in_match && hp_halves == 5"
+  },
+  {
+   "name": "heart_full_4",
+   "expr": "in_match && hp_halves >= 8"
+  },
+  {
+   "name": "heart_half_4",
+   "expr": "in_match && hp_halves == 7"
+  },
+  {
+   "name": "heart_full_5",
+   "expr": "in_match && hp_halves >= 10"
+  },
+  {
+   "name": "heart_half_5",
+   "expr": "in_match && hp_halves == 9"
+  },
+  {
+   "name": "heart_full_6",
+   "expr": "in_match && hp_halves >= 12"
+  },
+  {
+   "name": "heart_half_6",
+   "expr": "in_match && hp_halves == 11"
+  },
+  {
+   "name": "heart_full_7",
+   "expr": "in_match && hp_halves >= 14"
+  },
+  {
+   "name": "heart_half_7",
+   "expr": "in_match && hp_halves == 13"
+  },
+  {
+   "name": "heart_full_8",
+   "expr": "in_match && hp_halves >= 16"
+  },
+  {
+   "name": "heart_half_8",
+   "expr": "in_match && hp_halves == 15"
+  },
+  {
+   "name": "heart_full_9",
+   "expr": "in_match && hp_halves >= 18"
+  },
+  {
+   "name": "heart_half_9",
+   "expr": "in_match && hp_halves == 17"
+  },
+  {
+   "name": "heart_full_10",
+   "expr": "in_match && hp_halves >= 20"
+  },
+  {
+   "name": "heart_half_10",
+   "expr": "in_match && hp_halves == 19"
+  },
+  {
+   "name": "special_ge_1",
+   "expr": "in_match && special_stocks >= 1"
+  },
+  {
+   "name": "special_ge_2",
+   "expr": "in_match && special_stocks >= 2"
+  },
+  {
+   "name": "special_ge_3",
+   "expr": "in_match && special_stocks >= 3"
+  },
+  {
+   "name": "chime_special_live",
+   "expr": "@flag:chime_special != 0"
+  }
+ ],
+ "actions": {
+  "open_settings": {
+   "kind": "page",
+   "page": "@settings",
+   "transition": "fade",
+   "duration_ms": 200
+  }
+ },
+ "pages": [
+  {
+   "id": "battle",
+   "title": "Battle",
+   "widgets": [
+    {
+     "type": "image",
+     "rect": [
+      0,
+      0,
+      1240,
+      1080
+     ],
+     "src": "file:img/bg_parchment.png"
+    },
+    {
+     "type": "image",
+     "rect": [
+      146,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_empty.png",
+     "id": "heart_empty_1"
+    },
+    {
+     "type": "image",
+     "rect": [
+      146,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_full.png",
+     "need_bind": "heart_full_1",
+     "id": "heart_full_1"
+    },
+    {
+     "type": "image",
+     "rect": [
+      146,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_half.png",
+     "need_bind": "heart_half_1",
+     "id": "heart_half_1"
+    },
+    {
+     "type": "image",
+     "rect": [
+      242,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_empty.png",
+     "id": "heart_empty_2"
+    },
+    {
+     "type": "image",
+     "rect": [
+      242,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_full.png",
+     "need_bind": "heart_full_2",
+     "id": "heart_full_2"
+    },
+    {
+     "type": "image",
+     "rect": [
+      242,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_half.png",
+     "need_bind": "heart_half_2",
+     "id": "heart_half_2"
+    },
+    {
+     "type": "image",
+     "rect": [
+      338,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_empty.png",
+     "id": "heart_empty_3"
+    },
+    {
+     "type": "image",
+     "rect": [
+      338,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_full.png",
+     "need_bind": "heart_full_3",
+     "id": "heart_full_3"
+    },
+    {
+     "type": "image",
+     "rect": [
+      338,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_half.png",
+     "need_bind": "heart_half_3",
+     "id": "heart_half_3"
+    },
+    {
+     "type": "image",
+     "rect": [
+      434,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_empty.png",
+     "id": "heart_empty_4"
+    },
+    {
+     "type": "image",
+     "rect": [
+      434,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_full.png",
+     "need_bind": "heart_full_4",
+     "id": "heart_full_4"
+    },
+    {
+     "type": "image",
+     "rect": [
+      434,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_half.png",
+     "need_bind": "heart_half_4",
+     "id": "heart_half_4"
+    },
+    {
+     "type": "image",
+     "rect": [
+      530,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_empty.png",
+     "id": "heart_empty_5"
+    },
+    {
+     "type": "image",
+     "rect": [
+      530,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_full.png",
+     "need_bind": "heart_full_5",
+     "id": "heart_full_5"
+    },
+    {
+     "type": "image",
+     "rect": [
+      530,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_half.png",
+     "need_bind": "heart_half_5",
+     "id": "heart_half_5"
+    },
+    {
+     "type": "image",
+     "rect": [
+      626,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_empty.png",
+     "id": "heart_empty_6"
+    },
+    {
+     "type": "image",
+     "rect": [
+      626,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_full.png",
+     "need_bind": "heart_full_6",
+     "id": "heart_full_6"
+    },
+    {
+     "type": "image",
+     "rect": [
+      626,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_half.png",
+     "need_bind": "heart_half_6",
+     "id": "heart_half_6"
+    },
+    {
+     "type": "image",
+     "rect": [
+      722,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_empty.png",
+     "id": "heart_empty_7"
+    },
+    {
+     "type": "image",
+     "rect": [
+      722,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_full.png",
+     "need_bind": "heart_full_7",
+     "id": "heart_full_7"
+    },
+    {
+     "type": "image",
+     "rect": [
+      722,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_half.png",
+     "need_bind": "heart_half_7",
+     "id": "heart_half_7"
+    },
+    {
+     "type": "image",
+     "rect": [
+      818,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_empty.png",
+     "id": "heart_empty_8"
+    },
+    {
+     "type": "image",
+     "rect": [
+      818,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_full.png",
+     "need_bind": "heart_full_8",
+     "id": "heart_full_8"
+    },
+    {
+     "type": "image",
+     "rect": [
+      818,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_half.png",
+     "need_bind": "heart_half_8",
+     "id": "heart_half_8"
+    },
+    {
+     "type": "image",
+     "rect": [
+      914,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_empty.png",
+     "id": "heart_empty_9"
+    },
+    {
+     "type": "image",
+     "rect": [
+      914,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_full.png",
+     "need_bind": "heart_full_9",
+     "id": "heart_full_9"
+    },
+    {
+     "type": "image",
+     "rect": [
+      914,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_half.png",
+     "need_bind": "heart_half_9",
+     "id": "heart_half_9"
+    },
+    {
+     "type": "image",
+     "rect": [
+      1010,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_empty.png",
+     "id": "heart_empty_10"
+    },
+    {
+     "type": "image",
+     "rect": [
+      1010,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_full.png",
+     "need_bind": "heart_full_10",
+     "id": "heart_full_10"
+    },
+    {
+     "type": "image",
+     "rect": [
+      1010,
+      88,
+      84,
+      84
+     ],
+     "src": "file:img/heart_half.png",
+     "need_bind": "heart_half_10",
+     "id": "heart_half_10"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      300,
+      200,
+      200
+     ],
+     "src": "file:img/swords_left.png",
+     "x_bind": "sword_l_x",
+     "x_scale": 1,
+     "need_bind": "in_match",
+     "id": "swords_l"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      300,
+      200,
+      200
+     ],
+     "src": "file:img/swords_right.png",
+     "x_bind": "sword_r_x",
+     "x_scale": 1,
+     "need_bind": "in_match",
+     "id": "swords_r"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      290,
+      118,
+      210
+     ],
+     "src": "file:img/d0.png",
+     "bind": "kos_d0",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "x_bind": "kos_x0",
+     "x_scale": 1,
+     "need_bind": "kos_s0",
+     "id": "kos_d0"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      290,
+      118,
+      210
+     ],
+     "src": "file:img/d0.png",
+     "bind": "kos_d1",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "x_bind": "kos_x1",
+     "x_scale": 1,
+     "need_bind": "kos_s1",
+     "id": "kos_d1"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      290,
+      118,
+      210
+     ],
+     "src": "file:img/d0.png",
+     "bind": "kos_d2",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "x_bind": "kos_x2",
+     "x_scale": 1,
+     "need_bind": "kos_s2",
+     "id": "kos_d2"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      290,
+      118,
+      210
+     ],
+     "src": "file:img/d0.png",
+     "bind": "kos_d3",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "x_bind": "kos_x3",
+     "x_scale": 1,
+     "need_bind": "kos_s3",
+     "id": "kos_d3"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      290,
+      118,
+      210
+     ],
+     "src": "file:img/d0.png",
+     "bind": "kos_d4",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "x_bind": "kos_x4",
+     "x_scale": 1,
+     "need_bind": "kos_s4",
+     "id": "kos_d4"
+    },
+    {
+     "type": "image",
+     "rect": [
+      513,
+      520,
+      214,
+      90
+     ],
+     "src": "file:img/word_kos.png",
+     "need_bind": "in_match",
+     "id": "kos_label"
+    },
+    {
+     "type": "image",
+     "rect": [
+      220,
+      640,
+      800,
+      110
+     ],
+     "src": "file:img/magic_frame.png",
+     "need_bind": "in_match",
+     "id": "magic_frame"
+    },
+    {
+     "type": "bar",
+     "rect": [
+      279,
+      658,
+      682,
+      70
+     ],
+     "bind": "magic",
+     "max_bind": "magic_max",
+     "image": "file:img/magic_fill.png",
+     "fill": "stretch",
+     "frame": 0,
+     "color": "#FF3AD25A",
+     "bg": "#00000000",
+     "need_bind": "in_match",
+     "id": "magic_bar"
+    },
+    {
+     "type": "image",
+     "rect": [
+      410,
+      770,
+      420,
+      110
+     ],
+     "src": "file:img/special_tray.png",
+     "need_bind": "in_match",
+     "id": "special_tray"
+    },
+    {
+     "type": "image",
+     "rect": [
+      500,
+      791,
+      64,
+      64
+     ],
+     "src": "file:img/stock_empty.png",
+     "need_bind": "in_match",
+     "id": "stock_empty_1"
+    },
+    {
+     "type": "image",
+     "rect": [
+      500,
+      791,
+      64,
+      64
+     ],
+     "src": "file:img/stock_full.png",
+     "need_bind": "special_ge_1",
+     "id": "stock_full_1"
+    },
+    {
+     "type": "image",
+     "rect": [
+      588,
+      791,
+      64,
+      64
+     ],
+     "src": "file:img/stock_empty.png",
+     "need_bind": "in_match",
+     "id": "stock_empty_2"
+    },
+    {
+     "type": "image",
+     "rect": [
+      588,
+      791,
+      64,
+      64
+     ],
+     "src": "file:img/stock_full.png",
+     "need_bind": "special_ge_2",
+     "id": "stock_full_2"
+    },
+    {
+     "type": "image",
+     "rect": [
+      676,
+      791,
+      64,
+      64
+     ],
+     "src": "file:img/stock_empty.png",
+     "need_bind": "in_match",
+     "id": "stock_empty_3"
+    },
+    {
+     "type": "image",
+     "rect": [
+      676,
+      791,
+      64,
+      64
+     ],
+     "src": "file:img/stock_full.png",
+     "need_bind": "special_ge_3",
+     "id": "stock_full_3"
+    },
+    {
+     "type": "rect",
+     "rect": [
+      410,
+      770,
+      420,
+      110
+     ],
+     "color": "#FFE8C44A",
+     "bg": "#00000000",
+     "frame": 6,
+     "pulse": true,
+     "need_bind": "chime",
+     "id": "chime_flash"
+    },
+    {
+     "type": "image",
+     "rect": [
+      120,
+      960,
+      72,
+      72
+     ],
+     "src": "file:img/rupee.png",
+     "need_bind": "in_match",
+     "id": "rupee_icon"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      958,
+      48,
+      55
+     ],
+     "src": "file:img/d0.png",
+     "bind": "rup_d0",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "x_bind": "rup_x0",
+     "x_scale": 1,
+     "need_bind": "rup_s0",
+     "id": "rup_d0"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      958,
+      48,
+      55
+     ],
+     "src": "file:img/d0.png",
+     "bind": "rup_d1",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "x_bind": "rup_x1",
+     "x_scale": 1,
+     "need_bind": "rup_s1",
+     "id": "rup_d1"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      958,
+      48,
+      55
+     ],
+     "src": "file:img/d0.png",
+     "bind": "rup_d2",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "x_bind": "rup_x2",
+     "x_scale": 1,
+     "need_bind": "rup_s2",
+     "id": "rup_d2"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      958,
+      48,
+      55
+     ],
+     "src": "file:img/d0.png",
+     "bind": "rup_d3",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "x_bind": "rup_x3",
+     "x_scale": 1,
+     "need_bind": "rup_s3",
+     "id": "rup_d3"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      958,
+      48,
+      55
+     ],
+     "src": "file:img/d0.png",
+     "bind": "rup_d4",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "x_bind": "rup_x4",
+     "x_scale": 1,
+     "need_bind": "rup_s4",
+     "id": "rup_d4"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      958,
+      48,
+      55
+     ],
+     "src": "file:img/d0.png",
+     "bind": "rup_d5",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "x_bind": "rup_x5",
+     "x_scale": 1,
+     "need_bind": "rup_s5",
+     "id": "rup_d5"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      958,
+      48,
+      55
+     ],
+     "src": "file:img/d0.png",
+     "bind": "rup_d6",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "x_bind": "rup_x6",
+     "x_scale": 1,
+     "need_bind": "rup_s6",
+     "id": "rup_d6"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      958,
+      48,
+      55
+     ],
+     "src": "file:img/d0.png",
+     "bind": "rup_d7",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "x_bind": "rup_x7",
+     "x_scale": 1,
+     "need_bind": "rup_s7",
+     "id": "rup_d7"
+    },
+    {
+     "type": "image",
+     "rect": [
+      0,
+      991,
+      16,
+      26
+     ],
+     "src": "file:img/comma.png",
+     "x_bind": "rupee_comma_x",
+     "x_scale": 1,
+     "need_bind": "rupee_comma",
+     "id": "rupee_comma"
+    },
+    {
+     "type": "image",
+     "rect": [
+      860,
+      948,
+      88,
+      88
+     ],
+     "src": "file:img/clock_face.png",
+     "need_bind": "timer_ok",
+     "id": "clock_face"
+    },
+    {
+     "type": "image",
+     "rect": [
+      860,
+      948,
+      88,
+      88
+     ],
+     "src": "file:img/clock_hour.png",
+     "rotate_bind": "timer_hour_deg",
+     "pivot": [
+      44.0,
+      44.0
+     ],
+     "need_bind": "timer_ok",
+     "id": "clock_hour"
+    },
+    {
+     "type": "image",
+     "rect": [
+      860,
+      948,
+      88,
+      88
+     ],
+     "src": "file:img/clock_min.png",
+     "rotate_bind": "timer_min_deg",
+     "pivot": [
+      44.0,
+      44.0
+     ],
+     "need_bind": "timer_ok",
+     "id": "clock_min"
+    },
+    {
+     "type": "image",
+     "rect": [
+      962,
+      962,
+      36,
+      41
+     ],
+     "src": "file:img/d0.png",
+     "bind": "clock_h_d0",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "need_bind": "timer_ok",
+     "id": "t_h0"
+    },
+    {
+     "type": "image",
+     "rect": [
+      994,
+      962,
+      36,
+      41
+     ],
+     "src": "file:img/d0.png",
+     "bind": "clock_h_d1",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "need_bind": "timer_ok",
+     "id": "t_h1"
+    },
+    {
+     "type": "image",
+     "rect": [
+      1026,
+      962,
+      16,
+      41
+     ],
+     "src": "file:img/colon.png",
+     "need_bind": "timer_ok",
+     "id": "t_colon"
+    },
+    {
+     "type": "image",
+     "rect": [
+      1044,
+      962,
+      36,
+      41
+     ],
+     "src": "file:img/d0.png",
+     "bind": "clock_m_d0",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "need_bind": "timer_ok",
+     "id": "t_m0"
+    },
+    {
+     "type": "image",
+     "rect": [
+      1076,
+      962,
+      36,
+      41
+     ],
+     "src": "file:img/d0.png",
+     "bind": "clock_m_d1",
+     "src_names": [
+      "file:img/d0.png",
+      "file:img/d1.png",
+      "file:img/d2.png",
+      "file:img/d3.png",
+      "file:img/d4.png",
+      "file:img/d5.png",
+      "file:img/d6.png",
+      "file:img/d7.png",
+      "file:img/d8.png",
+      "file:img/d9.png"
+     ],
+     "need_bind": "timer_ok",
+     "id": "t_m1"
+    },
+    {
+     "type": "image",
+     "rect": [
+      170,
+      430,
+      900,
+      106
+     ],
+     "src": "file:img/waiting.png",
+     "need_bind": "!in_match",
+     "id": "waiting"
+    },
+    {
+     "type": "button",
+     "rect": [
+      1148,
+      36,
+      48,
+      48
+     ],
+     "bg": "#00000000",
+     "color": "#00000000",
+     "border": 0,
+     "text": "",
+     "on_tap": "open_settings",
+     "id": "settings_hit"
+    },
+    {
+     "type": "image",
+     "rect": [
+      1148,
+      36,
+      48,
+      48
+     ],
+     "src": "file:img/gear.png",
+     "id": "gear"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "_about": "Hyrule Warriors DE 1.0.1 (BID 815A2C19D1767896). Read-only pointer chains from public cheats. Atmosphere 580F1000 hops include a trailing 0x0 so Eden's walker actually dereferences the last hop (see Cuphead TABLES.md). The companion never writes these addresses.",
+ "_memory_map": {
+  "hp_a": {
+   "source": "points",
+   "addr": "[main+0xC337F0]+0x10+0x0 +0x44",
+   "type": "f32",
+   "confidence": "verified-source: [inf link hp] writes 4800.0f at +0x44/+0x48/+0x4C; which float is current vs max needs a live read"
+  },
+  "hp_b": {
+   "source": "points",
+   "addr": "same +0x48",
+   "type": "f32",
+   "confidence": "verified-source: same cheat"
+  },
+  "hp_c": {
+   "source": "points",
+   "addr": "same +0x4C",
+   "type": "f32",
+   "confidence": "verified-source: same cheat"
+  },
+  "magic": {
+   "source": "points",
+   "addr": "[main+0xC34DD8]+0x8 +0x5C",
+   "type": "u16",
+   "confidence": "verified-source: [03# Inf Magic and Special] writes 0x0101; packing (current/max bytes) needs a live check"
+  },
+  "special": {
+   "source": "points",
+   "addr": "[main+0xC34DD8]+0x8 +0x4C",
+   "type": "u16",
+   "confidence": "verified-source: same cheat writes 0x0303; treated as current/max u8 pair for 3 stocks"
+  },
+  "kos_a": {
+   "source": "points",
+   "addr": "[main+0xC44CF0]+0x50A2C",
+   "type": "u32",
+   "confidence": "verified-source: EdiZon [10,000 KOs]; 780F1000 treated as add-offset, confirm on device"
+  },
+  "kos_b": {
+   "source": "points",
+   "addr": "[main+0xCA37F0]+0x331C0C",
+   "type": "u32",
+   "confidence": "verified-source: EdiZon second KO copy"
+  },
+  "kos_c": {
+   "source": "points",
+   "addr": "[main+0xC34DD8]+0xC4",
+   "type": "u32",
+   "confidence": "verified-source: [06# ko 9999] on the session object; preferred in-match candidate"
+  },
+  "rupees": {
+   "source": "points",
+   "addr": "[main+0xC337F0]+0xADC74",
+   "type": "u32",
+   "confidence": "verified-source: EdiZon [Infinite Rupees] running wallet"
+  },
+  "timer": {
+   "source": "points",
+   "addr": "main+0xC33798",
+   "type": "u32",
+   "confidence": "likely: [04# Time is zero] writes 0 here every cheat tick; unit unconfirmed. Hidden until the module sees a seconds or 60 fps clock."
+  }
+ },
+ "points": {
+  "hp_a": {
+   "type": "f32",
+   "ptr": [
+    "main+0xC337F0",
+    "0x10",
+    "0x0",
+    "0x0"
+   ],
+   "offset": "0x44",
+   "_confidence": "known"
+  },
+  "hp_b": {
+   "type": "f32",
+   "ptr": [
+    "main+0xC337F0",
+    "0x10",
+    "0x0",
+    "0x0"
+   ],
+   "offset": "0x48",
+   "_confidence": "known"
+  },
+  "hp_c": {
+   "type": "f32",
+   "ptr": [
+    "main+0xC337F0",
+    "0x10",
+    "0x0",
+    "0x0"
+   ],
+   "offset": "0x4C",
+   "_confidence": "known"
+  },
+  "magic": {
+   "type": "u16",
+   "ptr": [
+    "main+0xC34DD8",
+    "0x8",
+    "0x0"
+   ],
+   "offset": "0x5C",
+   "_confidence": "known"
+  },
+  "special": {
+   "type": "u16",
+   "ptr": [
+    "main+0xC34DD8",
+    "0x8",
+    "0x0"
+   ],
+   "offset": "0x4C",
+   "_confidence": "known"
+  },
+  "kos_a": {
+   "type": "u32",
+   "ptr": [
+    "main+0xC44CF0"
+   ],
+   "offset": "0x50A2C",
+   "_confidence": "known"
+  },
+  "kos_b": {
+   "type": "u32",
+   "ptr": [
+    "main+0xCA37F0"
+   ],
+   "offset": "0x331C0C",
+   "_confidence": "known"
+  },
+  "kos_c": {
+   "type": "u32",
+   "ptr": [
+    "main+0xC34DD8"
+   ],
+   "offset": "0xC4",
+   "_confidence": "known"
+  },
+  "rupees": {
+   "type": "u32",
+   "ptr": [
+    "main+0xC337F0"
+   ],
+   "offset": "0xADC74",
+   "_confidence": "known"
+  },
+  "timer": {
+   "type": "u32",
+   "addr": "main+0xC33798",
+   "_confidence": "likely"
+  }
+ }
+}

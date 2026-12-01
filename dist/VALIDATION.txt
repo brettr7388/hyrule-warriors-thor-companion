@@ -1,0 +1,23 @@
+manifest OK: pages=2 actions=3 derived=24 usable=1
+  page 'battle' widgets=70 scrolls=0
+  page '@settings' widgets=6 scrolls=0
+  action @settings:back kind=3
+  action @settings:chime_special kind=6
+  action open_settings kind=3
+data dualscreen/815A2C19D1767896.json OK: points added=10 derived=24
+  point timer
+  point special
+  point rupees
+  point magic
+  point kos_b
+  point kos_c
+  point kos_a
+  point hp_c
+  point hp_b
+  point hp_a
+loader preflight: platforms ['android-arm64-v8a', 'linux-x86_64'] build_ids ['815A2C19D1767896']
+validator (Eden parser round-trip + schema keys + loader preflight): PASS
+
+Unit tests (synthetic reads, scaling, hold, reset, timer hide, chime): match_test all passed.
+Compared with the working Cuphead companion: same package format (1), min_runtime 18, requires_module, 1240x1080 canvas, trailing 0x0 hops on multi-deref chains, and the same builder/validator.
+Modules export only eden_dsmod_get_module and do not call write_memory.
